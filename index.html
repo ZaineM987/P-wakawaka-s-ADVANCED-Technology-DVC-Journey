@@ -3,34 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pīwakawaka's Advanced Calculus Journey</title>
+    <title>Pīwakawaka's Advanced DVC Journey</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <!-- Advanced Typography: Outfit for math headings, Quicksand for highly readable child-friendly text -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Advanced Design Studio Typography: Syne for expressive architectural/artistic headings, Plus Jakarta Sans for geometric clarity -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
         body { 
-            font-family: 'Quicksand', sans-serif; 
-            background-color: #eef2ff; /* Indigo-50 */
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #fffaf5; /* Warm architect drafting paper tint */
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             width: 100%; height: 100%;
             overflow: hidden; 
-            touch-action: none; 
+            touch-action: pan-y; 
             user-select: none; 
             -webkit-user-select: none; 
+            overscroll-behavior-y: none;
         }
         
-        h1, h2, h3, .math-heading {
-            font-family: 'Outfit', sans-serif;
+        h1, h2, h3, .studio-heading {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.02em;
         }
         
-        .math-grid {
+        /* Architectural Blueprint & Studio Dot-Grid Background */
+        .studio-grid {
             background-image: 
-                linear-gradient(rgba(99, 102, 241, 0.1) 2px, transparent 2px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.1) 2px, transparent 2px);
-            background-size: 60px 60px;
-            background-position: center center;
+                radial-gradient(rgba(217, 70, 239, 0.18) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(249, 115, 22, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px, 80px 80px, 80px 80px;
             z-index: 0;
         }
 
@@ -41,7 +44,7 @@
         @keyframes bounce-fast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
         
         .animate-pulse-glow { animation: pulse-glow 2.5s infinite alternate; }
-        @keyframes pulse-glow { 0% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); } 100% { box-shadow: 0 0 35px rgba(99, 102, 241, 0.7); } }
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 15px rgba(249, 115, 22, 0.35); } 100% { box-shadow: 0 0 35px rgba(217, 70, 239, 0.65); } }
         
         .game-btn { box-shadow: 0 6px 0px rgba(0,0,0,0.15); transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1); }
         .game-btn:active:not(:disabled) { transform: translateY(6px) !important; box-shadow: 0 0px 0px rgba(0,0,0,0.15) !important; }
@@ -58,37 +61,39 @@
         .particle { position: absolute; pointer-events: none; animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards; z-index: 100; font-size: 2rem; }
         @keyframes pop { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; } }
         
-        .star-filled { filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f472b6); transform: scale(1.15); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .star-filled { filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f59e0b); transform: scale(1.15); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .star-empty { filter: grayscale(100%) opacity(0.4); transform: scale(0.9); transition: all 0.3s; }
         
-        /* Mobile Scroll System - Ensuring content is never trapped off-screen */
+        /* Smartphone Scroll System - Guarantees all 3 options are always scrollable and accessible */
         .scroll-area { 
             -webkit-overflow-scrolling: touch; 
             overscroll-behavior-y: contain; 
             touch-action: pan-y !important; 
-            overflow-y: auto;
+            overflow-y: auto !important;
             overflow-x: hidden;
             height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .scroll-area * {
+            touch-action: pan-y !important;
         }
 
         .scroll-area::-webkit-scrollbar { width: 10px; }
-        .scroll-area::-webkit-scrollbar-track { background: rgba(99, 102, 241, 0.1); border-radius: 10px; }
-        .scroll-area::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(249, 115, 22, 0.1); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(217, 70, 239, 0.45); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
         
-        .tts-active { box-shadow: 0 0 0 6px rgba(236, 72, 153, 0.5); border-color: #ec4899 !important; transform: scale(1.02); transition: all 0.3s ease-in-out; }
+        .tts-active { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.5); border-color: #f97316 !important; transform: scale(1.02); transition: all 0.3s ease-in-out; }
         
         .speech-bubble { position: relative; }
         .speech-bubble::after { content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); border-width: 20px 20px 0; border-style: solid; border-color: white transparent transparent transparent; display: block; width: 0; z-index: 1; }
-        .speech-bubble::before { content: ''; position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); border-width: 26px 26px 0; border-style: solid; border-color: #a5b4fc transparent transparent transparent; display: block; width: 0; z-index: 0; }
+        .speech-bubble::before { content: ''; position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); border-width: 26px 26px 0; border-style: solid; border-color: #f472b6 transparent transparent transparent; display: block; width: 0; z-index: 0; }
         
-        .math-element { position: absolute; opacity: 0.3; animation: drift linear infinite; pointer-events: none; z-index: 0; font-size: 3rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
-        @keyframes drift { from { transform: translateX(-20vw) translateY(10vh) rotate(0deg); } to { transform: translateX(120vw) translateY(-10vh) rotate(360deg); } }
+        .nature-element { position: absolute; opacity: 0.45; animation: drift linear infinite; pointer-events: none; z-index: 0; font-size: 3rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        @keyframes drift { from { transform: translateX(-20vw) rotate(0deg); } to { transform: translateX(120vw) rotate(360deg); } }
         
-        .cosmic-sun { position: absolute; top: 5%; right: 10%; width: 150px; height: 150px; background: radial-gradient(circle, #fbcfe8 0%, #d8b4fe 50%, transparent 70%); border-radius: 50%; opacity: 0.6; animation: pulse-cosmic 6s infinite alternate; pointer-events: none; z-index: 0; }
-        @keyframes pulse-cosmic { 0% { transform: scale(1) rotate(0deg); } 100% { transform: scale(1.2) rotate(45deg); } }
-        
-        .curve-sway { display: inline-block; animation: sway 4s ease-in-out infinite alternate; transform-origin: center; }
-        @keyframes sway { 0% { transform: rotate(-5deg) translateY(0); } 100% { transform: rotate(5deg) translateY(-10px); } }
+        .natural-sun { position: absolute; top: -10%; left: -10%; width: 320px; height: 320px; background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; animation: pulse-sun 5s infinite alternate; pointer-events: none; z-index: 0; }
+        @keyframes pulse-sun { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
         
         #level-visual div { font-size: 4.5rem !important; line-height: 1 !important; }
         @media (min-width: 640px) { #level-visual div { font-size: 7rem !important; } }
@@ -96,18 +101,17 @@
 </head>
 <body>
 
-    <!-- Mathematical/Cosmic Background -->
-    <div class="absolute inset-0 pointer-events-none overflow-hidden math-grid">
-        <div class="cosmic-sun"></div>
-        <div class="math-element" style="top: 20%; animation-duration: 40s; font-size: 4rem;">📈</div>
-        <div class="math-element" style="top: 40%; animation-duration: 55s; animation-delay: -15s; font-size: 3.5rem;">∞</div>
-        <div class="math-element" style="top: 60%; animation-duration: 45s; animation-delay: -25s; font-size: 4.5rem;">∫</div>
-        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-indigo-200 to-transparent opacity-40"></div>
-        <div class="absolute bottom-10 left-8 text-7xl curve-sway opacity-50 drop-shadow-xl text-indigo-700 font-black font-serif">ƒ(x)</div>
-        <div class="absolute bottom-6 right-12 text-8xl curve-sway opacity-40 drop-shadow-xl text-fuchsia-600" style="animation-delay: -2s;">∑</div>
+    <!-- Drafting Studio Background with Creative Design Elements -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden studio-grid">
+        <div class="natural-sun"></div>
+        <div class="nature-element" style="top: 15%; animation-duration: 45s; font-size: 4rem;">✏️</div>
+        <div class="nature-element" style="top: 35%; animation-duration: 60s; animation-delay: -20s; font-size: 3rem;">🎨</div>
+        <div class="nature-element" style="top: 55%; animation-duration: 50s; animation-delay: -10s; font-size: 5rem;">📐</div>
+        <div class="nature-element" style="top: 75%; animation-duration: 70s; animation-delay: -30s; font-size: 3.5rem;">💡</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-orange-100/70 via-pink-50/40 to-transparent opacity-70"></div>
     </div>
 
-    <!-- Animal SVGs (Kept for Pīwakawaka's Journey) -->
+    <!-- Animal SVGs -->
     <template id="svg-piwakawaka"><svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl"><path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/><path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/><ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/><path d="M75,45 L85,42 L78,50 Z" fill="#333"/><circle cx="65" cy="40" r="3" fill="#000"/><circle cx="66" cy="39" r="1" fill="#fff"/><path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/><path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/><path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/></svg></template>
     <template id="svg-kekeno"><svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl"><path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/><path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/><circle cx="65" cy="35" r="3" fill="#000"/><circle cx="80" cy="32" r="4" fill="#1a1a1a"/><path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg></template>
     <template id="svg-kiwi"><svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl"><path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/><circle cx="25" cy="45" r="15" fill="#5c4033"/><path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2.5" fill="#000"/></svg></template>
@@ -120,92 +124,112 @@
     <template id="svg-kakapo"><svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl"><ellipse cx="50" cy="55" rx="35" ry="40" fill="#557B3E"/><circle cx="50" cy="35" r="20" fill="#759A4E"/><path d="M45,40 L55,40 L50,50 Z" fill="#B0A080"/><circle cx="42" cy="32" r="2" fill="#000"/><circle cx="58" cy="32" r="2" fill="#000"/><path d="M15,55 Q5,70 15,85" stroke="#446130" stroke-width="3" fill="none"/></svg></template>
 
     <!-- Mobile-Optimized Top Controls -->
-    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-2 sm:gap-4 pointer-events-auto">
-        <button id="btn-educator" class="game-btn bg-fuchsia-500 hover:bg-fuchsia-400 text-white rounded-full w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Educator Notes">🧠</button>
-        <button id="btn-music" class="game-btn bg-indigo-500 hover:bg-indigo-400 text-white rounded-full w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg">🎵</button>
-        <button id="btn-speech" class="game-btn bg-cyan-500 hover:bg-cyan-400 text-white rounded-full w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg">🔊</button>
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1.5 sm:gap-3 pointer-events-auto items-center">
+        <button id="btn-educator" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Educator Notes">🎓</button>
+        <button id="btn-music" class="game-btn bg-fuchsia-600 hover:bg-fuchsia-500 text-white rounded-full w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Toggle Music">🎵</button>
+        <button id="btn-speed" class="game-btn bg-emerald-500 hover:bg-emerald-400 text-white rounded-full px-3 sm:px-5 h-11 sm:h-16 flex items-center justify-center gap-1 sm:gap-1.5 text-lg sm:text-2xl font-extrabold border-2 sm:border-4 border-white shadow-lg" title="Voice Speed: Storytime Slow (Tap to change)">
+            <span id="speed-icon">🐢</span>
+            <span id="speed-label" class="text-xs sm:text-base tracking-tight">Slow</span>
+        </button>
+        <button id="btn-speech" class="game-btn bg-orange-500 hover:bg-orange-400 text-white rounded-full w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Read Aloud">🔊</button>
     </div>
 
     <!-- MAIN HUB SCREEN -->
-    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-20 pb-4 z-20 pointer-events-none">
-        <div class="bg-white/95 p-6 sm:p-8 rounded-3xl shadow-2xl border-4 border-indigo-300 mb-6 text-center max-w-3xl mx-4 z-10 shrink-0 mt-4 sm:mt-0 relative overflow-hidden pointer-events-auto">
-            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-cyan-400"></div>
-            <h1 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-700 to-fuchsia-700 mb-3 drop-shadow-sm math-heading leading-tight">Pīwakawaka's Advanced Calculus Journey</h1>
-            <p class="text-indigo-800 text-lg sm:text-2xl font-bold" id="hub-instruction">Kia ora! Let's explore the magic math of a moving universe!</p>
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-4 z-20 pointer-events-none">
+        <div class="bg-white/95 p-5 sm:p-8 rounded-3xl shadow-2xl border-4 border-pink-300 mb-4 sm:mb-6 text-center max-w-3xl mx-4 z-10 shrink-0 mt-2 sm:mt-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-orange-400 via-pink-500 to-fuchsia-600"></div>
+            <div class="inline-block bg-gradient-to-r from-orange-100 to-pink-100 text-fuchsia-800 text-xs sm:text-sm font-extrabold uppercase tracking-widest px-3 py-1 rounded-full border border-pink-300 mb-2">Advanced Studio Edition</div>
+            <h1 class="text-2xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-pink-600 to-fuchsia-700 mb-2 drop-shadow-sm studio-heading">Pīwakawaka's Advanced DVC Journey</h1>
+            <p class="text-slate-700 text-base sm:text-2xl font-bold" id="hub-instruction">Kia ora! Grab your magic pencil, it's time to become a Master Designer!</p>
         </div>
-        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 relative z-10 w-full max-w-5xl px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-32 sm:pb-12 pointer-events-auto"></div>
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 relative z-10 w-full max-w-5xl px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
     </div>
 
     <!-- LEVEL PLAY SCREEN -->
-    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-24 pointer-events-none">
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-16 sm:pt-24 pointer-events-none">
         
-        <!-- Top Navigation -->
-        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 pointer-events-auto max-w-[60%]">
-            <button id="btn-back" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-5 py-2 sm:px-8 sm:py-3 font-black text-base sm:text-2xl border-2 sm:border-4 border-white whitespace-nowrap shadow-lg">⬅️ Map</button>
-            <div id="level-progress" class="bg-white/95 rounded-full px-3 sm:px-5 py-2 sm:py-3 flex items-center gap-1 sm:gap-2 shadow-lg border-2 border-indigo-300 min-h-[36px] sm:min-h-[52px]"></div>
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-4 pointer-events-auto max-w-[46%] sm:max-w-[50%]">
+            <button id="btn-back" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-4 py-1.5 sm:px-8 sm:py-3 font-extrabold text-sm sm:text-2xl border-2 sm:border-4 border-white whitespace-nowrap shadow-lg">⬅️ Studio</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-3 sm:px-5 py-1.5 sm:py-3 flex items-center gap-1 sm:gap-2 shadow-lg border-2 border-pink-300 min-h-[34px] sm:min-h-[52px] flex-wrap"></div>
         </div>
 
         <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start p-4 sm:p-8 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
             <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-4xl mx-auto">
-                <div id="instruction-box" class="speech-bubble bg-white p-6 sm:p-10 rounded-3xl shadow-xl border-8 border-indigo-200 text-center w-full mb-8 sm:mb-12 transition-all duration-300 z-20">
-                    <p id="level-instruction" class="text-2xl sm:text-4xl font-black text-slate-800 leading-snug math-heading"></p>
+                <div id="instruction-box" class="speech-bubble bg-white p-5 sm:p-10 rounded-3xl shadow-xl border-4 sm:border-8 border-pink-300 text-center w-full mb-7 sm:mb-10 transition-all duration-300 z-20 cursor-pointer" title="Tap to hear question">
+                    <p id="level-instruction" class="text-xl sm:text-4xl font-extrabold text-slate-800 leading-snug studio-heading"></p>
                 </div>
-                <div id="level-character" class="mb-4 z-10 transform scale-90 sm:scale-125 origin-bottom filter drop-shadow-2xl"></div>
-                <div id="level-visual" class="bg-white/95 p-6 sm:p-8 rounded-full shadow-lg border-4 border-indigo-100 font-black text-gray-800 text-center flex items-center justify-center min-w-[120px] min-h-[120px] mb-8 sm:mb-10 transition-transform duration-200 animate-pulse-glow"></div>
+                <div id="level-character" class="mb-3 z-10 transform scale-90 sm:scale-125 origin-bottom filter drop-shadow-2xl"></div>
+                <div id="level-visual" class="bg-white/95 p-5 sm:p-8 rounded-full shadow-lg border-4 border-orange-200 font-extrabold text-gray-800 text-center flex items-center justify-center min-w-[110px] min-h-[110px] sm:min-w-[130px] sm:min-h-[130px] mb-6 sm:mb-10 transition-transform duration-200 animate-pulse-glow"></div>
             </div>
             
-            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-4 sm:gap-6 shrink-0 mt-auto px-2"></div>
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-4 sm:gap-6 shrink-0 px-1 sm:px-2"></div>
             
-            <!-- Robust VH Spacer to ensure buttons are never cut off by mobile screen bottoms -->
-            <div class="w-full h-[50vh] shrink-0 pointer-events-none"></div>
+            <!-- Generous bottom spacer so smartphone users can scroll the 3rd option comfortably into the middle of the screen -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none"></div>
         </div>
         
-        <div id="loading-overlay" class="absolute inset-0 bg-indigo-900/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-auto">
-            <div class="text-7xl animate-spin mb-6">⚙️</div>
-            <h3 class="text-4xl font-black text-indigo-100 bg-indigo-800/90 px-10 py-4 rounded-full shadow-2xl border-4 border-indigo-400 math-heading">Calculating...</h3>
+        <div id="loading-overlay" class="absolute inset-0 bg-fuchsia-950/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-auto">
+            <div class="text-7xl animate-bounce mb-6">🎨</div>
+            <h3 class="text-3xl sm:text-4xl font-extrabold text-orange-100 bg-fuchsia-800/90 px-10 py-4 rounded-full shadow-2xl border-4 border-pink-400 studio-heading">Sketching Next Idea...</h3>
         </div>
     </div>
 
     <!-- SUCCESS MODAL -->
-    <div id="modal-success" class="absolute inset-0 bg-slate-900/70 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
-        <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border-8 border-fuchsia-400 text-center max-w-md mx-4 transform transition-transform scale-90" id="success-box">
-            <div class="text-8xl mb-6 animate-bounce">🚀</div>
-            <h2 class="text-4xl font-black text-fuchsia-600 mb-4 math-heading" id="success-title">Ka pai! Super smart!</h2>
-            <p class="text-2xl font-bold text-slate-700 mb-8" id="success-msg">Concept Learned! Level Complete!</p>
-            <button id="btn-next" class="game-btn bg-indigo-500 hover:bg-indigo-400 text-white font-black text-3xl py-5 px-10 rounded-full border-4 border-white w-full shadow-lg">Next Discovery!</button>
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border-8 border-amber-400 text-center max-w-md mx-4 transform transition-transform scale-90" id="success-box">
+            <div class="text-8xl mb-6 animate-bounce">🎨</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-amber-600 mb-4 studio-heading" id="success-title">Ka pai! Creative Genius!</h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-8" id="success-msg">Design Concept Mastered!</p>
+            <button id="btn-next" class="game-btn bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-extrabold text-2xl sm:text-3xl py-5 px-10 rounded-full border-4 border-white w-full shadow-lg">Next Creation!</button>
         </div>
     </div>
 
     <!-- FINALE MODAL -->
     <div id="modal-finale" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
-        <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border-8 border-cyan-500 text-center max-w-lg mx-4 transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
-            <div class="absolute inset-0 math-grid opacity-30 pointer-events-none"></div>
-            <div class="text-9xl mb-6 animate-bounce relative z-10">🌌🚀👑</div>
-            <h2 class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-600 mb-4 relative z-10 math-heading">Tino Pai Rawa Atu!</h2>
-            <p class="text-2xl font-bold text-slate-700 mb-8 relative z-10">You completed the Advanced Calculus Journey! You are a brilliant Master Measurer of the Universe!</p>
-            <button id="btn-restart" class="game-btn bg-cyan-600 hover:bg-cyan-500 text-white font-black text-3xl py-5 px-10 rounded-full border-4 border-white w-full shadow-xl relative z-10">Start New Journey</button>
+        <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-2xl border-8 border-pink-500 text-center max-w-lg mx-4 transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 studio-grid opacity-30 pointer-events-none"></div>
+            <div class="text-8xl sm:text-9xl mb-6 animate-bounce relative z-10">✏️🎨👑</div>
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-fuchsia-600 mb-4 relative z-10 studio-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-8 relative z-10">You completed the Advanced Technology & DVC Journey! You are a Master Designer!</p>
+            <button id="btn-restart" class="game-btn bg-gradient-to-r from-orange-500 to-fuchsia-600 hover:brightness-110 text-white font-extrabold text-2xl sm:text-3xl py-5 px-10 rounded-full border-4 border-white w-full shadow-xl relative z-10">Design Again</button>
         </div>
     </div>
 
     <!-- EDUCATOR MODAL -->
-    <div id="modal-educator" class="absolute inset-0 bg-slate-900/70 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto">
-        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-fuchsia-500 max-w-3xl mx-4 transform transition-transform scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
-            <h2 class="text-4xl font-black text-fuchsia-700 mb-6 text-center math-heading">Educator Notes: Calculus & Pedagogy</h2>
-            <div class="text-slate-800 space-y-5 mb-8 text-base sm:text-xl font-bold leading-relaxed">
-                <p>This application integrates <strong>50 Advanced Calculus Concepts</strong> designed to gently introduce the magic of moving mathematics to 4-to-6-year-olds.</p>
-                <p>It utilizes <strong>Cognitive Load Theory (CLT)</strong> to make advanced theoretical concepts highly accessible:</p>
-                <ul class="list-disc pl-8 space-y-3">
-                    <li><strong>Minimizing Extraneous Load:</strong> Interfaces use a clean, geometric palette with large, highly legible *Quicksand* and *Outfit* fonts. The deep vertical scrolling ensures robust mobile interaction for longer textual options.</li>
-                    <li><strong>Managing Intrinsic Load:</strong> Complex calculus ideas (e.g., Derivatives, Integrals, Limits, Rates of Change) are translated into highly relatable metaphors (speedometers, slicing pizzas, piggy banks, zooming cheetahs).</li>
-                    <li><strong>Modality Effect:</strong> The Text-to-Speech (TTS) auditory channel offloads reading demands, ensuring maximum engagement.</li>
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-500 max-w-3xl mx-4 transform transition-transform scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-amber-700 mb-6 text-center studio-heading">Educator Notes: Technology & DVC Pedagogy</h2>
+            <div class="text-slate-800 space-y-5 mb-8 text-base sm:text-xl font-medium">
+                <p>This application integrates <strong>50 Advanced Design & Visual Communication (DVC) Concepts</strong> crafted to introduce 4-to-6-year-olds to imagination, drawing, spatial awareness, and creative problem-solving.</p>
+                <p>It applies <strong>Experiential Learning & Cognitive Load Theory (CLT)</strong> to make architectural and design studio concepts intuitive:</p>
+                <ul class="list-disc pl-8 space-y-3 font-bold">
+                    <li><strong>Advanced Studio Typography:</strong> Uses <em>Syne</em> (an architectural art-studio display typeface) paired with <em>Plus Jakarta Sans</em> (a high-clarity geometric sans-serif) and a blueprint dot-grid canvas to signify an advanced creative journey.</li>
+                    <li><strong>Tactile Metaphors for Abstract Concepts:</strong> Complex DVC principles (2D vs. 3D, ergonomics, CAD, perspective, iteration, and sustainability) are anchored in playful metaphors like pancakes, cardboard practice cars, digital clay, and butterfly wings.</li>
+                    <li><strong>Smartphone Scroll & Experiential Access:</strong> The play area features unrestricted vertical touch-scrolling (`pan-y`) and generous bottom padding so learners on smartphones can always scroll down and inspect all three answer options before deciding.</li>
+                    <li><strong>Modality Effect & Storytime Pacing:</strong> The Text-to-Speech (TTS) channel reads questions and individual options aloud with natural breathing pauses and a customizable speed toggle (<strong>🐢 Slow</strong>, <strong>🐌 Extra Slow</strong>, <strong>🐇 Normal</strong>).</li>
                 </ul>
             </div>
-            <button id="btn-close-educator" class="game-btn bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black text-2xl py-4 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Knowledge Absorbed!</button>
+            <button id="btn-close-educator" class="game-btn bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-2xl py-4 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Back to Studio!</button>
         </div>
     </div>
 
     <script>
-        const GameState = { unlockedLevel: 1, currentLevelObj: null, currentScreen: 'hub', currentQuestionIndex: 0 };
+        const GameState = { unlockedLevel: 1, currentLevelObj: null, currentScreen: 'hub', currentQuestionIndex: 0, isTransitioning: false };
+
+        // Child-centric Speech Pacing controller (defaults to Storytime Slow for 4-to-6-year-olds)
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.76, pauseMs: 420, label: 'Slow', icon: '🐢', title: 'Voice Speed: Storytime Slow (Best for 4-6 yrs)' },
+                { rate: 0.68, pauseMs: 520, label: 'Extra Slow', icon: '🐌', title: 'Voice Speed: Extra Gentle' },
+                { rate: 0.86, pauseMs: 300, label: 'Normal', icon: '🐇', title: 'Voice Speed: Relaxed Normal' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
 
         const SoundManager = {
             isMusicPlaying: false, initialized: false, bgMusic: null, bgParts: [], uiSynth: null, fxSynth: null, errorSynth: null,
@@ -221,13 +245,12 @@
                 this.errorSynth = new Tone.MembraneSynth({ pitchDecay: 0.05, octaves: 2, oscillator: { type: "sine" }, envelope: { attack: 0.01, decay: 0.3, sustain: 0, release: 0.2 }}).toDestination();
                 this.errorSynth.volume.value = -8;
                 
-                // Futuristic/Math background music (slightly spacy)
-                this.bgMusic = new Tone.Synth({ oscillator: { type: "triangle" }, envelope: { attack: 0.2, decay: 0.3, sustain: 0.3, release: 1 }}).toDestination();
+                this.bgMusic = new Tone.Synth({ oscillator: { type: "triangle" }, envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }}).toDestination();
                 this.bgMusic.volume.value = -25;
                 
                 const melodies = [
-                    [{"time": "0:0:0", "note": "C4", "dur": "4n"}, {"time": "0:1:0", "note": "G4", "dur": "4n"}, {"time": "0:2:0", "note": "E5", "dur": "2n"}],
-                    [{"time": "0:0:0", "note": "D4", "dur": "4n"}, {"time": "0:1:0", "note": "A4", "dur": "4n"}, {"time": "0:2:0", "note": "F5", "dur": "2n"}],
+                    [{"time": "0:0:0", "note": "C4", "dur": "4n"}, {"time": "0:1:0", "note": "E4", "dur": "4n"}, {"time": "0:2:0", "note": "G4", "dur": "2n"}],
+                    [{"time": "0:0:0", "note": "F4", "dur": "4n"}, {"time": "0:1:0", "note": "A4", "dur": "4n"}, {"time": "0:2:0", "note": "G4", "dur": "2n"}],
                 ];
 
                 this.bgParts = melodies.map(mel => {
@@ -238,15 +261,12 @@
                 });
 
                 Tone.Transport.loop = true; Tone.Transport.loopEnd = "8m";
-                
                 this.bgParts[0].start("0m").stop("4m");
                 this.bgParts[1].start("4m").stop("8m");
-
-                Tone.Transport.bpm.value = 100; // Slightly upbeat
-
+                Tone.Transport.bpm.value = 95; 
                 this.initialized = true;
             },
-            playClick() { if(this.isMusicPlaying && Tone.context && Tone.context.state === 'running') this.uiSynth.triggerAttackRelease("G5", "32n"); },
+            playClick() { if(this.isMusicPlaying && Tone.context && Tone.context.state === 'running') this.uiSynth.triggerAttackRelease("A5", "32n"); },
             playSuccess() { 
                 if(this.isMusicPlaying && Tone.context && Tone.context.state === 'running') {
                     const now = Tone.now();
@@ -257,132 +277,270 @@
             async toggleMusic() {
                 if(!this.initialized) { await Tone.start(); this.init(); }
                 const btn = document.getElementById('btn-music');
-                if (this.isMusicPlaying) { Tone.Transport.pause(); btn.classList.replace('bg-indigo-600', 'bg-indigo-500'); this.isMusicPlaying = false; } 
-                else { Tone.Transport.start(); btn.classList.replace('bg-indigo-500', 'bg-indigo-600'); this.isMusicPlaying = true; }
+                if (this.isMusicPlaying) {
+                    Tone.Transport.pause();
+                    btn.classList.replace('bg-fuchsia-700', 'bg-fuchsia-600');
+                    btn.classList.remove('ring-4', 'ring-amber-300');
+                    this.isMusicPlaying = false;
+                } else {
+                    Tone.Transport.start();
+                    btn.classList.replace('bg-fuchsia-600', 'bg-fuchsia-700');
+                    btn.classList.add('ring-4', 'ring-amber-300');
+                    this.isMusicPlaying = true;
+                }
             }
         };
 
         let currentVoice = null;
         function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
             const voices = window.speechSynthesis.getVoices();
-            currentVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Female') || v.name.includes('Samantha')));
-            if (!currentVoice) currentVoice = voices.find(v => v.lang.startsWith('en'));
+            if (!voices.length) return;
+            
+            const preferredNames = ['Google UK', 'Google US', 'Samantha', 'Hazel', 'Catherine', 'Gordon', 'Daniel', 'Karen', 'Moira'];
+            currentVoice = voices.find(v => v.lang.toLowerCase().startsWith('en') && preferredNames.some(name => v.name.includes(name)));
+            
+            if (!currentVoice) {
+                currentVoice = voices.find(v => {
+                    const normalizedLang = v.lang.replace('_', '-').toLowerCase();
+                    return ['en-gb', 'en-us', 'en-nz', 'en-au'].includes(normalizedLang);
+                });
+            }
+            if (!currentVoice) currentVoice = voices.find(v => v.lang.toLowerCase().startsWith('en'));
         }
-        window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+        }
 
-        // New Calculus Levels
         const levelsData = [
-            { id: 1, title: "1. The Seed: Basics 1", icon: "🌱", subject: "Math for Moving Things", characterId: "svg-piwakawaka", questions: [
-                { instruction: "What does normal counting do?", visualHTML: `<div class="text-8xl">🧱</div>`, options: ["It counts things that are sitting perfectly still, like blocks in a box", "It makes things jump super high", "It turns things invisible"], correctAnswer: "It counts things that are sitting perfectly still, like blocks in a box", successMsg: "Ka pai! Normal math loves still things." },
-                { instruction: "Does the world sit perfectly still?", visualHTML: `<div class="text-8xl">🌍</div>`, options: ["No! The wind blows, cars zoom, and you grow bigger every day", "Yes, it never moves", "Only on Tuesdays"], correctAnswer: "No! The wind blows, cars zoom, and you grow bigger every day", successMsg: "Yes! The universe is always moving." },
-                { instruction: "What is Calculus?", visualHTML: `<div class="text-8xl">✨</div>`, options: ["It is the magic math for things that are moving, changing, and growing!", "It is a recipe for a cake", "It is a type of hat"], correctAnswer: "It is the magic math for things that are moving, changing, and growing!", successMsg: "Awesome! Calculus is the magic math of change." },
-                { instruction: "What does Calculus do?", visualHTML: `<div class="text-8xl">🕵️</div>`, options: ["It acts like a math detective to measure exactly how fast things change", "It hides your shoes", "It barks like a dog"], correctAnswer: "It acts like a math detective to measure exactly how fast things change", successMsg: "Great! It is the ultimate math detective." },
-                { instruction: "Are straight lines easy to measure?", visualHTML: `<div class="text-8xl">📏</div>`, options: ["Yes! You just put a straight ruler next to them", "No, they are impossible", "You have to use a banana"], correctAnswer: "Yes! You just put a straight ruler next to them", successMsg: "Perfect! Straight lines are super easy." }
+            { id: 1, title: "1. The Seed: Basics 1", icon: "✏️", subject: "The Magic Pencil & Ideas", characterId: "svg-piwakawaka", questions: [
+                { instruction: "What does a Designer do?", visualHTML: `<div class="text-8xl">✏️</div>`, options: ["They use a pencil or a computer to draw ideas straight from their imagination!", "They only eat ice cream all day", "They sleep under a big rock"], correctAnswer: "They use a pencil or a computer to draw ideas straight from their imagination!", successMsg: "Ka pai! Designers draw amazing ideas from their imagination." },
+                { instruction: "How was your favorite toy made?", visualHTML: `<div class="text-8xl">🧸</div>`, options: ["First, a designer had to draw a picture of it in their head, and then on paper", "It grew on a tall apple tree", "A friendly dog dug it up in the garden"], correctAnswer: "First, a designer had to draw a picture of it in their head, and then on paper", successMsg: "Yes! Every great toy starts as an idea and a drawing." },
+                { instruction: "What does 'Visual Communication' mean?", visualHTML: `<div class="text-8xl">🖼️</div>`, options: ["It means sharing a big idea using pictures instead of talking!", "It means shouting as loud as a lion", "It means whispering in the dark"], correctAnswer: "It means sharing a big idea using pictures instead of talking!", successMsg: "Awesome! Pictures can share big ideas without a single word." },
+                { instruction: "Why do we design things?", visualHTML: `<div class="text-8xl">🧩</div>`, options: ["To solve a puzzle and make life easier or more fun for people", "To make things harder to use", "To hide all the toys in a closet"], correctAnswer: "To solve a puzzle and make life easier or more fun for people", successMsg: "Great! Designers are creative problem solvers." },
+                { instruction: "Where do the best ideas come from?", visualHTML: `<div class="text-8xl">💭</div>`, options: ["From your wonderful, dreaming brain!", "From inside an old shoe", "From under the kitchen sink"], correctAnswer: "From your wonderful, dreaming brain!", successMsg: "Perfect! Your imagination is where the best ideas begin." }
             ]},
-            { id: 2, title: "2. The Seed: Basics 2", icon: "➰", subject: "Curves & Slices", characterId: "svg-kekeno", questions: [
-                { instruction: "Are curved, wobbly lines easy to measure with a straight ruler?", visualHTML: `<div class="text-8xl">〰️</div>`, options: ["No, they are a tricky puzzle!", "Yes, they are exactly the same", "They are made of cheese"], correctAnswer: "No, they are a tricky puzzle!", successMsg: "Ka pai! Wobbly curves are tricky." },
-                { instruction: "How does Calculus measure a wobbly curve?", visualHTML: `<div class="text-8xl">🔪</div>`, options: ["It magically slices the curve into tiny, tiny straight lines!", "It yells at the curve", "It paints it blue"], correctAnswer: "It magically slices the curve into tiny, tiny straight lines!", successMsg: "Yes! Slicing it makes it easy." },
-                { instruction: "If you look super close at a curved circle, what does it look like?", visualHTML: `<div class="text-8xl">🔍</div>`, options: ["It looks like a straight flat line!", "It looks like a triangle", "It turns into a square"], correctAnswer: "It looks like a straight flat line!", successMsg: "Awesome! Zooming in changes everything." },
-                { instruction: "Why does the ground look flat when the Earth is round?", visualHTML: `<div class="text-8xl">🌎</div>`, options: ["Because we are so small, and the Earth's curve is so big!", "Because the Earth is actually a giant pizza", "Because someone ironed it flat"], correctAnswer: "Because we are so small, and the Earth's curve is so big!", successMsg: "Great! We are zoomed in on the Earth." },
-                { instruction: "Who uses Calculus?", visualHTML: `<div class="text-8xl">🚀</div>`, options: ["Rocket builders, engineers, and scientists who want to understand how things move", "Dogs playing fetch", "Bakers making toast"], correctAnswer: "Rocket builders, engineers, and scientists who want to understand how things move", successMsg: "Perfect! Builders love Calculus." }
+            { id: 2, title: "2. The Seed: Basics 2", icon: "📐", subject: "Sketches, Tools & Plans", characterId: "svg-kekeno", questions: [
+                { instruction: "What is a sketch?", visualHTML: `<div class="text-8xl">📝</div>`, options: ["A quick, messy drawing to catch an idea before it flies away", "A heavy brick wall", "A bowl of hot soup"], correctAnswer: "A quick, messy drawing to catch an idea before it flies away", successMsg: "Ka pai! A sketch catches your idea right away." },
+                { instruction: "Is it okay to make a mistake when sketching?", visualHTML: `<div class="text-8xl">🧼</div>`, options: ["Yes! An eraser is a designer's best friend", "No, you must never make a mistake", "No, you have to throw the table away"], correctAnswer: "Yes! An eraser is a designer's best friend", successMsg: "Yes! Mistakes help us learn and make our drawings even better." },
+                { instruction: "What tools do designers use?", visualHTML: `<div class="text-8xl">🖍️</div>`, options: ["Pencils, colorful markers, rulers, and magic computers", "Muddy boots and a garden hose", "A frying pan and a spoon"], correctAnswer: "Pencils, colorful markers, rulers, and magic computers", successMsg: "Awesome! Those are the tools of a creative studio." },
+                { instruction: "Who are we drawing for?", visualHTML: `<div class="text-8xl">🤗</div>`, options: ["For the people who will use our invention!", "For the invisible ghosts", "For a pet rock"], correctAnswer: "For the people who will use our invention!", successMsg: "Great! Designers always think about the people using their inventions." },
+                { instruction: "Can you build a house without a drawing?", visualHTML: `<div class="text-8xl">🗺️</div>`, options: ["No, the builders need a special drawing called a plan so they know where the doors go", "Yes, they just close their eyes and guess", "Yes, houses build themselves overnight"], correctAnswer: "No, the builders need a special drawing called a plan so they know where the doors go", successMsg: "Perfect! A plan shows builders exactly how to build." }
             ]},
-            { id: 3, title: "3. Sprout: Logic 1", icon: "📈", subject: "Speed & Change", characterId: "svg-kiwi", questions: [
-                { instruction: "Are you the exact same size today as you were yesterday?", visualHTML: `<div class="text-8xl">🧒</div>`, options: ["No, I grew a tiny, invisible bit bigger!", "Yes, I am frozen in ice", "I shrank to the size of a bug"], correctAnswer: "No, I grew a tiny, invisible bit bigger!", successMsg: "Ka pai! You are always changing." },
-                { instruction: "If a plant grows one leaf every day, is it changing?", visualHTML: `<div class="text-8xl">🌿</div>`, options: ["Yes, it is steadily getting taller and taller", "No, it is turning into a rock", "It is running away"], correctAnswer: "Yes, it is steadily getting taller and taller", successMsg: "Yes! The plant is changing steadily." },
-                { instruction: "When you go down a slide, do you go the same speed the whole time?", visualHTML: `<div class="text-8xl">🛝</div>`, options: ["No, I start slow and get faster and faster!", "I go backward", "I stop perfectly in the middle"], correctAnswer: "No, I start slow and get faster and faster!", successMsg: "Awesome! That is called Acceleration." },
-                { instruction: "How does a car know how fast it is zooming?", visualHTML: `<div class="text-8xl">🏎️</div>`, options: ["It uses a speedometer to check its zooming speed right this exact second", "It asks a bird", "It guesses by looking at the clouds"], correctAnswer: "It uses a speedometer to check its zooming speed right this exact second", successMsg: "Great! The speedometer measures the exact moment." },
-                { instruction: "Is one raindrop a lot of water?", visualHTML: `<div class="text-8xl">💧</div>`, options: ["No, it is just a tiny little splash", "Yes, it can fill an ocean", "It is completely dry"], correctAnswer: "No, it is just a tiny little splash", successMsg: "Perfect! Just a tiny piece of a storm." }
+            { id: 3, title: "3. Sprout: Shapes & Form", icon: "🧊", subject: "2D, 3D, Form & Function", characterId: "svg-kiwi", questions: [
+                { instruction: "What is a 2D drawing?", visualHTML: `<div class="text-8xl">🥞</div>`, options: ["A picture that is completely flat on a piece of paper", "A giant bouncy ball you can kick", "A real bicycle you can ride"], correctAnswer: "A picture that is completely flat on a piece of paper", successMsg: "Ka pai! A 2D drawing is flat like a pancake." },
+                { instruction: "What is a 3D object?", visualHTML: `<div class="text-8xl">🧊</div>`, options: ["Something you can hold, hug, and turn around, like a real block or a toy", "A flat shadow on the wall", "A word written on a page"], correctAnswer: "Something you can hold, hug, and turn around, like a real block or a toy", successMsg: "Yes! 3D objects pop out so you can hold them." },
+                { instruction: "What shapes make a house?", visualHTML: `<div class="text-8xl">🏠</div>`, options: ["A square for the room and a big triangle for the roof!", "Only tiny squiggly lines", "Zero shapes at all"], correctAnswer: "A square for the room and a big triangle for the roof!", successMsg: "Awesome! Shapes are the building blocks of design." },
+                { instruction: "What does 'Form' mean?", visualHTML: `<div class="text-8xl">✨</div>`, options: ["It is just a fancy word for how beautiful and cool a shape looks", "It is a loud thunderclap", "It means eating your vegetables"], correctAnswer: "It is just a fancy word for how beautiful and cool a shape looks", successMsg: "Great! Form is how awesome a design looks." },
+                { instruction: "What does 'Function' mean?", visualHTML: `<div class="text-8xl">🥤</div>`, options: ["It means the shape actually does its job, like a cup holding water!", "It means the cup has holes in the bottom", "It means a toy that never works"], correctAnswer: "It means the shape actually does its job, like a cup holding water!", successMsg: "Perfect! Function means the design does its job well." }
             ]},
-            { id: 4, title: "4. Sprout: Logic 2", icon: "⏳", subject: "Accumulation", characterId: "svg-huntaway", questions: [
-                { instruction: "What happens if you leave a bucket in the rain?", visualHTML: `<div class="text-8xl">🪣</div>`, options: ["All the tiny drops add up to make a full bucket of water!", "It turns into a drum", "It grows legs and walks away"], correctAnswer: "All the tiny drops add up to make a full bucket of water!", successMsg: "Ka pai! Things accumulate over time." },
-                { instruction: "Does Calculus like to add things?", visualHTML: `<div class="text-8xl">➕</div>`, options: ["Yes! It loves adding up millions of tiny pieces to see the whole big picture", "No, it only likes subtraction", "It throws pieces away"], correctAnswer: "Yes! It loves adding up millions of tiny pieces to see the whole big picture", successMsg: "Yes! Adding tiny pieces is powerful." },
-                { instruction: "How do you eat a giant pizza?", visualHTML: `<div class="text-8xl">🍕</div>`, options: ["You slice it into small, yummy triangles so it is easy to hold!", "You swallow it whole in one bite", "You wear it like a hat"], correctAnswer: "You slice it into small, yummy triangles so it is easy to hold!", successMsg: "Awesome! Big problems just need small slices." },
-                { instruction: "If you take a fast picture with a flash, what happens?", visualHTML: `<div class="text-8xl">📸</div>`, options: ["You freeze the moving world for one tiny second", "The world spins faster", "It makes a loud thunder sound"], correctAnswer: "You freeze the moving world for one tiny second", successMsg: "Great! Capturing an exact instant." },
-                { instruction: "Can Calculus pause time?", visualHTML: `<div class="text-8xl">⏸️</div>`, options: ["Yes! It freezes the zooming rocket to see exactly what it is doing right now", "No, time is too slippery", "Only when it is asleep"], correctAnswer: "Yes! It freezes the zooming rocket to see exactly what it is doing right now", successMsg: "Perfect! Math can freeze time." }
+            { id: 4, title: "4. Sprout: Color & Scale", icon: "🎨", subject: "Ergonomics, Color & Scale", characterId: "svg-huntaway", questions: [
+                { instruction: "Should a toy look cool and work well?", visualHTML: `<div class="text-8xl">🌟</div>`, options: ["Yes! The best design is beautiful AND helpful", "No, it should break right away", "No, it should look super ugly"], correctAnswer: "Yes! The best design is beautiful AND helpful", successMsg: "Ka pai! Combining Form and Function makes the best mix." },
+                { instruction: "Why is a chair curved?", visualHTML: `<div class="text-8xl">🪑</div>`, options: ["So it perfectly fits the shape of your body and feels super cozy! That is called Ergonomics", "So you slide right off onto the floor", "Because the wood got wet in the rain"], correctAnswer: "So it perfectly fits the shape of your body and feels super cozy! That is called Ergonomics", successMsg: "Yes! Ergonomics makes things fit our bodies cozily." },
+                { instruction: "Do colors have feelings?", visualHTML: `<div class="text-8xl">🎨</div>`, options: ["Yes! Yellow feels happy and warm, while blue feels calm and sleepy", "No, all colors feel angry", "Colors are invisible in the daytime"], correctAnswer: "Yes! Yellow feels happy and warm, while blue feels calm and sleepy", successMsg: "Awesome! Designers use the Color Wheel to share feelings." },
+                { instruction: "How do you make a yellow star pop?", visualHTML: `<div class="text-8xl">🌌</div>`, options: ["You put it on a dark purple sky so it shines bright!", "You hide it on white paper in the dark", "You cover it with mud"], correctAnswer: "You put it on a dark purple sky so it shines bright!", successMsg: "Great! That is called Contrast—making things stand out." },
+                { instruction: "What is Scale?", visualHTML: `<div class="text-8xl">🐘</div>`, options: ["Drawing a giant elephant next to a tiny mouse so we can see how big they are", "Singing a loud song in the shower", "Running around in circles"], correctAnswer: "Drawing a giant elephant next to a tiny mouse so we can see how big they are", successMsg: "Perfect! Scale shows us what is giant and what is tiny." }
             ]},
-            { id: 5, title: "5. Sprout: Limits", icon: "🎯", subject: "Getting Closer", characterId: "svg-kea", questions: [
-                { instruction: "If you walk halfway to the door, and then halfway again, will you ever touch the door?", visualHTML: `<div class="text-8xl">🚪</div>`, options: ["You will get so, so close!", "You will fly out the window", "You will turn into a door"], correctAnswer: "You will get so, so close!", successMsg: "Ka pai! Getting closer and closer is a Limit." },
-                { instruction: "What is a 'Limit' in math?", visualHTML: `<div class="text-8xl">👣</div>`, options: ["It is tip-toeing closer and closer to something without ever bumping into it", "It is jumping as high as you can", "It is a type of sandwich"], correctAnswer: "It is tip-toeing closer and closer to something without ever bumping into it", successMsg: "Yes! Tip-toeing closer is the magic of limits." },
-                { instruction: "If a balloon pops, is that a slow change or a fast change?", visualHTML: `<div class="text-8xl">🎈</div>`, options: ["Super fast! Pop!", "Very, very slow", "It takes a hundred years"], correctAnswer: "Super fast! Pop!", successMsg: "Awesome! Some things change instantly." },
-                { instruction: "If a caterpillar turns into a butterfly, is it fast or slow?", visualHTML: `<div class="text-8xl">🦋</div>`, options: ["It is a slow, beautiful change", "It happens in one second", "It is a loud change"], correctAnswer: "It is a slow, beautiful change", successMsg: "Great! Change can be slow and beautiful." },
-                { instruction: "Is it harder to walk up a steep hill or a flat road?", visualHTML: `<div class="text-8xl">⛰️</div>`, options: ["A steep hill is much harder work!", "They are exactly the same", "The flat road is impossible"], correctAnswer: "A steep hill is much harder work!", successMsg: "Perfect! Slopes change how hard we work." }
+            { id: 5, title: "5. Sprout: Prototypes", icon: "📦", subject: "Testing, Letters & Logos", characterId: "svg-kea", questions: [
+                { instruction: "If you draw a person, should their head be bigger than their body?", visualHTML: `<div class="text-8xl">🧍</div>`, options: ["No, that would be silly! We draw things the right size to fit together", "Yes, their head should be as big as a house", "Their feet should be bigger than a bus"], correctAnswer: "No, that would be silly! We draw things the right size to fit together", successMsg: "Ka pai! Drawing things the right size to fit together is called Proportions." },
+                { instruction: "How do we test a car design?", visualHTML: `<div class="text-8xl">📦</div>`, options: ["We build a practice car out of cardboard and tape first!", "We drive a real rocket into the ocean", "We never test it at all"], correctAnswer: "We build a practice car out of cardboard and tape first!", successMsg: "Yes! A cardboard practice model is called a Prototype." },
+                { instruction: "What happens if the cardboard car gets stuck?", visualHTML: `<div class="text-8xl">✂️</div>`, options: ["We use our scissors, fix the design, and try again!", "We cry and give up forever", "We throw all our crayons in the bin"], correctAnswer: "We use our scissors, fix the design, and try again!", successMsg: "Awesome! Testing and fixing makes our inventions work." },
+                { instruction: "Can letters be art?", visualHTML: `<div class="text-8xl">🔤</div>`, options: ["Yes! Typography is drawing words to look wiggly, strong, or fancy", "No, letters are not allowed to be colorful", "Letters can only be invisible"], correctAnswer: "Yes! Typography is drawing words to look wiggly, strong, or fancy", successMsg: "Great! Typography turns letters into awesome art." },
+                { instruction: "What is a Logo?", visualHTML: `<div class="text-8xl">🛡️</div>`, options: ["A tiny, special picture that tells you exactly who made a toy or a shirt", "A type of sandwich for lunch", "A loud alarm clock"], correctAnswer: "A tiny, special picture that tells you exactly who made a toy or a shirt", successMsg: "Perfect! A Logo is like a special badge." }
             ]},
-            { id: 6, title: "6. Sprout: Slopes", icon: "🎢", subject: "Hills & Curves", characterId: "svg-whio", questions: [
-                { instruction: "Can Calculus measure the hill?", visualHTML: `<div class="text-8xl">📐</div>`, options: ["Yes, it tells us exactly how steep the hill is at every single step", "No, the hill is too green", "Only if it is raining"], correctAnswer: "Yes, it tells us exactly how steep the hill is at every single step", successMsg: "Ka pai! Calculus measures the steepness perfectly." },
-                { instruction: "What happens when the hill goes down?", visualHTML: `<div class="text-8xl">🏃</div>`, options: ["The steepness changes, and you can run super fast!", "You float up into the sky", "You have to walk on your hands"], correctAnswer: "The steepness changes, and you can run super fast!", successMsg: "Yes! Downhill steepness makes you zoom." },
-                { instruction: "Does a rollercoaster have curves and hills?", visualHTML: `<div class="text-8xl">🎢</div>`, options: ["Yes, and engineers use Calculus to make sure the ride is perfectly safe and fun", "No, it is just a straight flat line", "It is made of spaghetti"], correctAnswer: "Yes, and engineers use Calculus to make sure the ride is perfectly safe and fun", successMsg: "Awesome! Engineers love smooth math curves." },
-                { instruction: "How do you find the best shape for an airplane wing?", visualHTML: `<div class="text-8xl">✈️</div>`, options: ["You use Calculus to measure how the air hugs the curve", "You ask a fish", "You guess with your eyes closed"], correctAnswer: "You use Calculus to measure how the air hugs the curve", successMsg: "Great! Wings are designed with math." },
-                { instruction: "Is slicing things into tiny math pieces scary?", visualHTML: `<div class="text-8xl">🧩</div>`, options: ["No, it is just a fun way to solve a giant puzzle!", "Yes, it is terrifying", "It will make you sneeze"], correctAnswer: "No, it is just a fun way to solve a giant puzzle!", successMsg: "Perfect! You are a brave puzzle solver." }
+            { id: 6, title: "6. Sprout: Views & Balance", icon: "🦋", subject: "Perspective & Symmetry", characterId: "svg-whio", questions: [
+                { instruction: "How do you draw a really long road?", visualHTML: `<div class="text-8xl">🛣️</div>`, options: ["You draw the lines getting closer and closer together until they disappear!", "You draw a tiny dot in the corner", "You fold the paper into a ball"], correctAnswer: "You draw the lines getting closer and closer together until they disappear!", successMsg: "Ka pai! That is called Perspective—showing things far away." },
+                { instruction: "What does a house look like to a flying bird?", visualHTML: `<div class="text-8xl">🦅</div>`, options: ["Just a flat roof from the very top!", "Only the bottom of the front door", "Like a submarine under the sea"], correctAnswer: "Just a flat roof from the very top!", successMsg: "Yes! Looking straight down from above is a Bird's Eye View." },
+                { instruction: "What does a tree look like to a worm?", visualHTML: `<div class="text-8xl">🪱</div>`, options: ["A giant, tall pillar reaching up to the sky!", "A tiny little leaf on the ground", "A flat green pancake"], correctAnswer: "A giant, tall pillar reaching up to the sky!", successMsg: "Awesome! Looking way up from the ground is a Worm's Eye View." },
+                { instruction: "What is Symmetry?", visualHTML: `<div class="text-8xl">🦋</div>`, options: ["When both sides of a drawing match perfectly, like a beautiful butterfly's wings", "When you scribble only on the floor", "When you lose your pencil"], correctAnswer: "When both sides of a drawing match perfectly, like a beautiful butterfly's wings", successMsg: "Great! Butterfly wings are a wonderful example of Symmetry." },
+                { instruction: "Can a drawing be different on both sides but still look nice?", visualHTML: `<div class="text-8xl">🏔️</div>`, options: ["Yes, like a big mountain on one side and a little sun on the other", "No, it will fall off the paper", "No, that is against the rules"], correctAnswer: "Yes, like a big mountain on one side and a little sun on the other", successMsg: "Perfect! That cool wobbly balance is called Asymmetry." }
             ]},
-            { id: 7, title: "7. Stem: Derivatives", icon: "🐆", subject: "Speed Math", characterId: "svg-tui", questions: [
-                { instruction: "What is a 'Derivative'?", visualHTML: `<div class="text-8xl">⚡</div>`, options: ["It is just a fancy word for asking, 'Exactly how fast is this changing right now?'", "It is a type of dinosaur", "It is a flying car"], correctAnswer: "It is just a fancy word for asking, 'Exactly how fast is this changing right now?'", successMsg: "Ka pai! A Derivative means 'how fast'." },
-                { instruction: "If a cheetah is running, what does the Derivative tell us?", visualHTML: `<div class="text-8xl">🐆</div>`, options: ["It tells us the cheetah's exact speed when it jumps!", "It tells us the cheetah's favorite color", "It tells us what the cheetah ate for lunch"], correctAnswer: "It tells us the cheetah's exact speed when it jumps!", successMsg: "Yes! Instant speed for the zooming cheetah." },
-                { instruction: "What is an 'Integral'?", visualHTML: `<div class="text-8xl">🧺</div>`, options: ["It is a fancy word for asking, 'How much have we collected all together?'", "It is a loud musical instrument", "It is a crunchy vegetable"], correctAnswer: "It is a fancy word for asking, 'How much have we collected all together?'", successMsg: "Awesome! An Integral means 'how much altogether'." },
-                { instruction: "If you put one coin in your piggy bank every day, what does the Integral tell us?", visualHTML: `<div class="text-8xl">🐷</div>`, options: ["It tells us how rich you are at the end of the year!", "It tells us the coin's name", "It makes the coins vanish"], correctAnswer: "It tells us how rich you are at the end of the year!", successMsg: "Great! Integrals add everything up." },
-                { instruction: "Are the Derivative and the Integral friends?", visualHTML: `<div class="text-8xl">⚖️</div>`, options: ["Yes! They are perfect opposites, like going up and coming down a see-saw", "No, they are enemies", "They are exactly the same thing"], correctAnswer: "Yes! They are perfect opposites, like going up and coming down a see-saw", successMsg: "Perfect! They are perfect math partners." }
+            { id: 7, title: "7. Stem: Design Careers", icon: "💻", subject: "CAD, Architecture & Products", characterId: "svg-tui", questions: [
+                { instruction: "How do we design on a computer?", visualHTML: `<div class="text-8xl">💻</div>`, options: ["We use special programs that act like magic digital clay we can stretch and spin on the screen", "We glue real clay onto the glass screen", "We hit the keyboard with a hammer"], correctAnswer: "We use special programs that act like magic digital clay we can stretch and spin on the screen", successMsg: "Ka pai! Designing with digital clay on a computer is called CAD." },
+                { instruction: "What is an Architect?", visualHTML: `<div class="text-8xl">🏛️</div>`, options: ["A Master Designer who draws giant buildings, cozy houses, and fun playgrounds", "A person who only swims in the ocean", "A chef who bakes cupcakes"], correctAnswer: "A Master Designer who draws giant buildings, cozy houses, and fun playgrounds", successMsg: "Yes! Architects design the buildings and playgrounds around us." },
+                { instruction: "What is a floor plan?", visualHTML: `<div class="text-8xl">📐</div>`, options: ["A map of a house if you took the roof off and looked straight down inside", "A rug you put on the floor", "A broom for sweeping dust"], correctAnswer: "A map of a house if you took the roof off and looked straight down inside", successMsg: "Awesome! A floor plan shows all the rooms from above." },
+                { instruction: "What does a Graphic Designer do?", visualHTML: `<div class="text-8xl">📚</div>`, options: ["They draw the cool covers of your favorite books and the posters at the movies", "They fix broken tractors", "They plant carrots in the dirt"], correctAnswer: "They draw the cool covers of your favorite books and the posters at the movies", successMsg: "Great! Graphic Designers create awesome book covers and posters." },
+                { instruction: "Who designed your toothbrush?", visualHTML: `<div class="text-8xl">🪥</div>`, options: ["A Product Designer, who made sure the handle was easy for your hand to grip!", "A hungry crocodile", "The tooth fairy's cat"], correctAnswer: "A Product Designer, who made sure the handle was easy for your hand to grip!", successMsg: "Perfect! Product Designers make everyday tools comfy to hold." }
             ]},
-            { id: 8, title: "8. Stem: Integrals", icon: "🎨", subject: "Adding It Up", characterId: "svg-ruru", questions: [
-                { instruction: "How do we know how much grass is in the garden?", visualHTML: `<div class="text-8xl">🟩</div>`, options: ["Calculus colors in the whole shape and tells us the exact size", "We just count every single blade", "We paint it purple"], correctAnswer: "Calculus colors in the whole shape and tells us the exact size", successMsg: "Ka pai! Finding the total area." },
-                { instruction: "Can it measure a garden shaped like a squiggly worm?", visualHTML: `<div class="text-8xl">🐛</div>`, options: ["Yes! By slicing the worm shape into tiny, easy straight rectangles", "No, it hates worms", "It just gives up and goes home"], correctAnswer: "Yes! By slicing the worm shape into tiny, easy straight rectangles", successMsg: "Yes! Slicing makes squiggles easy to measure." },
-                { instruction: "How does a rocket know how to reach the moon?", visualHTML: `<div class="text-8xl">🚀</div>`, options: ["Calculus draws a giant, curved invisible road in the sky for it to follow", "It just guesses and hopes it works", "It follows a flock of birds"], correctAnswer: "Calculus draws a giant, curved invisible road in the sky for it to follow", successMsg: "Awesome! The invisible math path." },
-                { instruction: "How does the rocket know how much fuel it needs?", visualHTML: `<div class="text-8xl">⛽</div>`, options: ["Calculus adds up all the fuel for the whole zooming trip", "It just fills it to the very top", "It uses lemonade instead"], correctAnswer: "Calculus adds up all the fuel for the whole zooming trip", successMsg: "Great! Adding it all up is the Integral." },
-                { instruction: "Does a doctor use Calculus?", visualHTML: `<div class="text-8xl">💓</div>`, options: ["Yes, they use it to look at the wavy lines of your heartbeat to make sure you are strong", "No, doctors only use bandages", "Doctors use magic wands"], correctAnswer: "Yes, they use it to look at the wavy lines of your heartbeat to make sure you are strong", successMsg: "Perfect! Measuring your heartbeat's curve." }
+            { id: 8, title: "8. Stem: Motion & UX", icon: "🎬", subject: "Fashion, Animation & Iteration", characterId: "svg-ruru", questions: [
+                { instruction: "Who decides what your clothes look like?", visualHTML: `<div class="text-8xl">👗</div>`, options: ["A Fashion Designer, who picks the softest fabrics and brightest colors", "A sleepy koala in a tree", "The mail carrier"], correctAnswer: "A Fashion Designer, who picks the softest fabrics and brightest colors", successMsg: "Ka pai! Fashion Designers create cozy, colorful clothes." },
+                { instruction: "How do cartoons move?", visualHTML: `<div class="text-8xl">🎬</div>`, options: ["A designer draws lots of pictures, and when they flip them fast, the character comes to life!", "Real tiny people live inside the TV", "The paper dances by itself"], correctAnswer: "A designer draws lots of pictures, and when they flip them fast, the character comes to life!", successMsg: "Yes! Flipping drawings fast is how Animation Design works." },
+                { instruction: "What is 'User Experience'?", visualHTML: `<div class="text-8xl">🎮</div>`, options: ["Making sure a game or a tool is super easy and fun for people to use, without getting frustrated", "Making all the buttons hidden and confusing", "Turning off the screen"], correctAnswer: "Making sure a game or a tool is super easy and fun for people to use, without getting frustrated", successMsg: "Awesome! Good User Experience makes things joyful and easy." },
+                { instruction: "If you want people to stop, what shape and color do you design?", visualHTML: `<div class="text-8xl">🛑</div>`, options: ["A big, bright red octagon!", "A tiny grey pebble", "A pale green leaf"], correctAnswer: "A big, bright red octagon!", successMsg: "Great! A bright red octagon is a super clear sign." },
+                { instruction: "Did the inventor of the airplane get it right the very first time?", visualHTML: `<div class="text-8xl">✈️</div>`, options: ["No! They drew it, tested it, and changed it lots of times. That is Iteration", "Yes, it flew to the moon on day one", "No, they gave up after five minutes"], correctAnswer: "No! They drew it, tested it, and changed it lots of times. That is Iteration", successMsg: "Perfect! Trying and improving again and again is called Iteration." }
             ]},
-            { id: 9, title: "9. Stem: In Nature", icon: "🌪️", subject: "Math in Life", characterId: "svg-takahe", questions: [
-                { instruction: "How do we know if a storm is coming?", visualHTML: `<div class="text-8xl">⛈️</div>`, options: ["Calculus measures how fast the wind is changing and where the clouds are going", "We ask a frog if it feels wet", "We flip a coin"], correctAnswer: "Calculus measures how fast the wind is changing and where the clouds are going", successMsg: "Ka pai! Predicting the weather." },
-                { instruction: "Do the planets use math to spin?", visualHTML: `<div class="text-8xl">🪐</div>`, options: ["They follow the invisible curved paths that Calculus helps us see", "They are pushed by giant invisible hands", "They don't spin, they bounce"], correctAnswer: "They follow the invisible curved paths that Calculus helps us see", successMsg: "Yes! Planets follow the curves." },
-                { instruction: "How much water is flowing in the river?", visualHTML: `<div class="text-8xl">🌊</div>`, options: ["Calculus measures the zooming speed and the size to tell us exactly how much!", "It is just ten drops of water", "The river is entirely dry"], correctAnswer: "Calculus measures the zooming speed and the size to tell us exactly how much!", successMsg: "Awesome! Speed and size together." },
-                { instruction: "Why don't roads have sharp corners?", visualHTML: `<div class="text-8xl">🛣️</div>`, options: ["Because cars need a gentle, smooth Calculus curve to turn safely", "Because corners are too pointy", "Because painters don't like corners"], correctAnswer: "Because cars need a gentle, smooth Calculus curve to turn safely", successMsg: "Great! Safety curves." },
-                { instruction: "Is Calculus a language?", visualHTML: `<div class="text-8xl">🗣️</div>`, options: ["Yes, it is the magic language that helps us talk to a moving universe", "No, it is just random numbers", "It is a language only dogs understand"], correctAnswer: "Yes, it is the magic language that helps us talk to a moving universe", successMsg: "Perfect! The language of the universe." }
+            { id: 9, title: "9. Stem: Green & Global", icon: "🌱", subject: "Nature, Teamwork & Sharing", characterId: "svg-takahe", questions: [
+                { instruction: "How do we design a green Earth?", visualHTML: `<div class="text-8xl">♻️</div>`, options: ["We design things that can be recycled and don't make any pollution", "We paint the grass with green paint", "We throw trash into the river"], correctAnswer: "We design things that can be recycled and don't make any pollution", successMsg: "Ka pai! Sustainable Design cares for our planet Earth." },
+                { instruction: "Can a house be designed to use the sun for a heater?", visualHTML: `<div class="text-8xl">☀️</div>`, options: ["Yes! By putting big windows right where the sun shines in the morning", "No, the sun is cold like ice", "Only if you catch the sun in a net"], correctAnswer: "Yes! By putting big windows right where the sun shines in the morning", successMsg: "Yes! Smart architects use the warm morning sun." },
+                { instruction: "What happens when the design is finished?", visualHTML: `<div class="text-8xl">🎤</div>`, options: ["The designer proudly shows their drawings to the team and explains their great idea", "They hide the drawing under a mattress", "They eat the paper"], correctAnswer: "The designer proudly shows their drawings to the team and explains their great idea", successMsg: "Awesome! Sharing your work is called a Presentation." },
+                { instruction: "What if a friend says, 'Maybe add a window here?'", visualHTML: `<div class="text-8xl">💡</div>`, options: ["A good designer listens and says, 'What a great idea!'", "They cover their ears and run away", "They rip up the drawing"], correctAnswer: "A good designer listens and says, 'What a great idea!'", successMsg: "Great! Listening to feedback makes our designs even stronger." },
+                { instruction: "Can a picture tell a story to someone who speaks a different language?", visualHTML: `<div class="text-8xl">😊</div>`, options: ["Yes! A smiling face means happy in every country", "No, pictures only work in one town", "No, nobody understands pictures"], correctAnswer: "Yes! A smiling face means happy in every country", successMsg: "Perfect! Visual art is a universal language for the whole world." }
             ]},
-            { id: 10, title: "10. Bloom: Master", icon: "🏆", subject: "Problem Solving", characterId: "svg-kakapo", questions: [
-                { instruction: "If you used Calculus to measure something fun, what would it be?", visualHTML: `<div class="text-8xl">🏃</div>`, options: ["I would measure exactly how fast I can run to the swings!", "I would measure a sleeping rock", "I would measure my shadow in the dark"], correctAnswer: "I would measure exactly how fast I can run to the swings!", successMsg: "Ka pai! You can measure your zooming speed!" },
-                { instruction: "If a puzzle is too curved and wobbly, what do you do?", visualHTML: `<div class="text-8xl">🧩</div>`, options: ["I magically slice it into tiny straight lines to make it easy!", "I throw the puzzle in the trash", "I cry and run away"], correctAnswer: "I magically slice it into tiny straight lines to make it easy!", successMsg: "Yes! You have the tools to solve it." },
-                { instruction: "Should we be afraid of big math words like Calculus?", visualHTML: `<div class="text-8xl">🦸</div>`, options: ["Never! It just means measuring things that are zooming and growing", "Yes, math is a scary monster", "We should hide under the bed"], correctAnswer: "Never! It just means measuring things that are zooming and growing", successMsg: "Awesome! You are brave and smart." },
-                { instruction: "What is the most important rule of Calculus?", visualHTML: `<div class="text-8xl">🌟</div>`, options: ["Even the biggest, most complicated change is just lots of tiny steps added together", "Never do math on a Tuesday", "Always use a red pencil"], correctAnswer: "Even the biggest, most complicated change is just lots of tiny steps added together", successMsg: "Great! Small steps solve big problems." },
-                { instruction: "Who can understand how the universe moves and changes?", visualHTML: `<div class="text-8xl">👑</div>`, options: ["I can! Because I am smart and I love to watch things grow", "Only giant robots", "No one in the whole world"], correctAnswer: "I can! Because I am smart and I love to watch things grow", successMsg: "Perfect! You are the Master Measurer!" }
+            { id: 10, title: "10. Bloom: Master Designer", icon: "🚀", subject: "Your Creative Superpower", characterId: "svg-kakapo", questions: [
+                { instruction: "If you could design a brand-new playground, what would you put in the middle?", visualHTML: `<div class="text-8xl">🚀</div>`, options: ["A giant, twisting rocket-ship slide!", "A pile of dusty homework", "A locked gate with no toys"], correctAnswer: "A giant, twisting rocket-ship slide!", successMsg: "Ka pai! A twisting rocket-ship slide is a brilliant big idea." },
+                { instruction: "Is the computer the most important tool for a designer?", visualHTML: `<div class="text-8xl">🧠</div>`, options: ["No, the most important tool is your wonderful imagination!", "Yes, computers do all the dreaming", "No, a ruler is the only tool"], correctAnswer: "No, the most important tool is your wonderful imagination!", successMsg: "Yes! Your imagination is the most magical tool of all." },
+                { instruction: "Should you be sad if your first drawing looks messy?", visualHTML: `<div class="text-8xl">🦁</div>`, options: ["Never! Every great invention started as a messy, silly sketch", "Yes, you should never draw again", "Yes, messy sketches are bad"], correctAnswer: "Never! Every great invention started as a messy, silly sketch", successMsg: "Awesome! Brave designers love messy first sketches." },
+                { instruction: "What is the most important rule of Design?", visualHTML: `<div class="text-8xl">💖</div>`, options: ["To draw ideas that solve problems and make people smile", "To keep all your good ideas a secret", "To only use the color grey"], correctAnswer: "To draw ideas that solve problems and make people smile", successMsg: "Great! That is the Golden Rule of Design." },
+                { instruction: "Who can look at a blank piece of paper and build a whole new world?", visualHTML: `<div class="text-8xl">👑</div>`, options: ["I can! Because I am a creative designer!", "Nobody can do that", "Only a robot from space"], correctAnswer: "I can! Because I am a creative designer!", successMsg: "Tino pai! You are a true Master Designer!" }
             ]}
         ];
 
         function sanitizeForSpeech(text) {
+            if (!text) return "";
             let safeText = text;
-            const dictionary = {
-                "Kia ora": "Hello", 
-                "Pīwakawaka": "Fantail bird", 
-                "Ka pai": "Good job", 
-                "Tino Pai Rawa Atu": "Excellent", 
-                "Kekeno": "New Zealand fur seal", 
-                "Calculus": "Calculus", 
-                "Derivative": "Derivative", 
-                "Integral": "Integral"
-            };
-            for (const [maori, english] of Object.entries(dictionary)) {
-                safeText = safeText.replace(new RegExp(maori, "gi"), english);
-            }
-            return safeText;
-        }
-
-        function speak(text) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(sanitizeForSpeech(text));
-            if (currentVoice) utterance.voice = currentVoice;
-            utterance.rate = 0.88; utterance.pitch = 1.1; 
             
-            const box = document.getElementById('instruction-box');
-            if (box && GameState.currentScreen === 'level') {
-                utterance.onstart = () => box.classList.add('tts-active');
-                utterance.onend = () => box.classList.remove('tts-active');
-                utterance.onerror = () => box.classList.remove('tts-active');
+            // Longest-match-first ordering prevents prefix collisions (e.g. "Tino pai" corrupting "Tino Pai Rawa Atu")
+            const dictionary = [
+                ["Tino Pai Rawa Atu", "Excellent"],
+                ["Tino pai", "Very good"],
+                ["Kia ora", "Hello"],
+                ["Pīwakawaka", "Fantail bird"],
+                ["Ka pai", "Good job"],
+                ["Kekeno", "New Zealand fur seal"],
+                ["2D", "two D"],
+                ["3D", "three D"],
+                ["CAD", "C A D"],
+                ["DVC", "Design and Visual Communication"]
+            ];
+            
+            for (const [key, value] of dictionary) {
+                const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                safeText = safeText.replace(
+                    new RegExp(`(^|[^a-zA-Z0-9āēīōūĀĒĪŌŪ])(${escapedKey})(?=[^a-zA-Z0-9āēīōūĀĒĪŌŪ]|$)`, "gi"),
+                    `$1${value}`
+                );
             }
-            window.speechSynthesis.speak(utterance);
+
+            // Normalize em-dashes and en-dashes to a natural comma pause
+            safeText = safeText.replace(/\s*[—–]\s*/g, ", ");
+
+            // Strip decorative single quotes wrapping words or phrases while preserving contractions
+            safeText = safeText.replace(/(^|[^a-zA-Z])'([^']+)'(?=[^a-zA-Z]|$)/g, "$1$2");
+
+            return safeText.trim();
         }
 
-        function burstMathConfetti(x, y) {
-            const symbols = ['∞', '📈', '✨', '∫', '🚀', '⭐', '📐'];
+        let activeUtterance = null;
+        let speechTimeout = null;
+        let speechFallbackTimer = null;
+        let currentSpeechSession = 0;
+
+        function stopSpeech() {
+            currentSpeechSession++;
+            if (speechTimeout) {
+                clearTimeout(speechTimeout);
+                speechTimeout = null;
+            }
+            if (speechFallbackTimer) {
+                clearTimeout(speechFallbackTimer);
+                speechFallbackTimer = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const box = document.getElementById('instruction-box');
+            if (box) box.classList.remove('tts-active');
+            activeUtterance = null;
+        }
+
+        function speak(text, onEndCallback = null) {
+            if (!('speechSynthesis' in window)) {
+                if (typeof onEndCallback === 'function') setTimeout(onEndCallback, 1200);
+                return;
+            }
+
+            stopSpeech();
+            const sessionId = currentSpeechSession;
+
+            speechTimeout = setTimeout(() => {
+                if (sessionId !== currentSpeechSession) return;
+                if (!currentVoice) loadVoices();
+
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+
+                const cleanText = sanitizeForSpeech(text);
+                const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+
+                const pacing = SpeechPacing.current;
+                let callbackFired = false;
+
+                const finishAll = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (speechFallbackTimer) {
+                        clearTimeout(speechFallbackTimer);
+                        speechFallbackTimer = null;
+                    }
+                    const box = document.getElementById('instruction-box');
+                    if (box) box.classList.remove('tts-active');
+                    activeUtterance = null;
+                    if (!callbackFired && typeof onEndCallback === 'function') {
+                        callbackFired = true;
+                        onEndCallback();
+                    }
+                };
+
+                if (typeof onEndCallback === 'function') {
+                    const wordCount = cleanText.split(/\s+/).length;
+                    const msPerWord = Math.round(520 / pacing.rate);
+                    const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                    const estimatedDurationMs = Math.max(2600, wordCount * msPerWord + totalPauseMs + 1000);
+                    speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+                }
+
+                let chunkIndex = 0;
+                const speakNextChunk = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (chunkIndex >= chunks.length) {
+                        finishAll();
+                        return;
+                    }
+
+                    const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                    activeUtterance = utterance;
+                    if (currentVoice) utterance.voice = currentVoice;
+
+                    utterance.rate = pacing.rate;
+                    utterance.pitch = 1.04;
+
+                    const box = document.getElementById('instruction-box');
+                    if (box && GameState.currentScreen === 'level' && chunkIndex === 0) {
+                        utterance.onstart = () => {
+                            if (sessionId === currentSpeechSession) box.classList.add('tts-active');
+                        };
+                    }
+
+                    utterance.onend = () => {
+                        if (sessionId !== currentSpeechSession) return;
+                        chunkIndex++;
+                        if (chunkIndex < chunks.length) {
+                            speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                        } else {
+                            finishAll();
+                        }
+                    };
+
+                    utterance.onerror = () => {
+                        if (sessionId !== currentSpeechSession) return;
+                        finishAll();
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                };
+
+                speakNextChunk();
+            }, 45);
+        }
+
+        function burstStudioConfetti(x, y) {
+            const symbols = ['✏️', '🎨', '📐', '💡', '🖍️', '✨', '🌟'];
             for (let i = 0; i < 25; i++) {
                 let particle = document.createElement('div');
                 particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                particle.className = 'particle text-4xl drop-shadow-md font-black text-indigo-500';
+                particle.className = 'particle text-4xl drop-shadow-md';
                 particle.style.left = x + 'px';
                 particle.style.top = y + 'px';
                 
@@ -403,8 +561,8 @@
             levelsData.forEach((level) => {
                 const isLocked = level.id > GameState.unlockedLevel;
                 const btn = document.createElement('button');
-                btn.className = `game-btn p-5 sm:p-7 rounded-3xl border-4 border-white text-left flex items-center gap-4 sm:gap-6 w-full ${isLocked ? 'bg-slate-200 level-locked text-slate-400' : 'bg-white hover:bg-indigo-50 shadow-lg'}`;
-                btn.innerHTML = `<div class="text-5xl sm:text-6xl drop-shadow-md">${isLocked ? '🔒' : level.icon}</div><div class="flex-1 min-w-0"><div class="font-black text-xl sm:text-3xl text-slate-800 truncate math-heading">${level.title}</div><div class="text-base sm:text-lg font-bold uppercase tracking-wider mt-1 ${isLocked ? 'text-slate-400' : 'text-indigo-600'}">${isLocked ? 'Locked' : level.subject}</div></div>`;
+                btn.className = `game-btn p-5 sm:p-7 rounded-3xl border-4 border-white text-left flex items-center gap-4 sm:gap-6 w-full ${isLocked ? 'bg-slate-200 level-locked text-slate-400' : 'bg-white hover:bg-pink-50 shadow-lg'}`;
+                btn.innerHTML = `<div class="text-5xl sm:text-6xl drop-shadow-md">${isLocked ? '🔒' : level.icon}</div><div class="flex-1 min-w-0"><div class="font-extrabold text-xl sm:text-3xl text-slate-800 truncate studio-heading">${level.title}</div><div class="text-base sm:text-lg font-bold uppercase tracking-wider mt-1 ${isLocked ? 'text-slate-400' : 'text-fuchsia-600'}">${isLocked ? 'Locked' : level.subject}</div></div>`;
                 if (!isLocked) btn.onclick = () => loadLevel(level);
                 container.appendChild(btn);
             });
@@ -413,6 +571,7 @@
         function loadLevel(level, isNextQuestion = false) {
             GameState.currentLevelObj = level;
             GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
             
             if (!isNextQuestion) {
                 GameState.currentQuestionIndex = 0;
@@ -427,7 +586,7 @@
             for (let i = 0; i < level.questions.length; i++) {
                 const star = document.createElement('span');
                 star.innerText = '⭐';
-                star.className = `text-xl sm:text-2xl drop-shadow-sm ${i <= GameState.currentQuestionIndex ? 'star-filled text-fuchsia-500' : 'star-empty text-slate-300'}`;
+                star.className = `text-xl sm:text-2xl drop-shadow-sm ${i <= GameState.currentQuestionIndex ? 'star-filled text-amber-400' : 'star-empty text-slate-300'}`;
                 progressContainer.appendChild(star);
             }
             
@@ -439,71 +598,104 @@
             const optionsContainer = document.getElementById('level-options');
             optionsContainer.innerHTML = '';
             
-            const colors = ['bg-indigo-100 border-indigo-300 text-indigo-900', 'bg-fuchsia-100 border-fuchsia-300 text-fuchsia-900', 'bg-cyan-100 border-cyan-300 text-cyan-900'];
+            const colors = [
+                'bg-orange-100 border-orange-300 text-orange-950',
+                'bg-pink-100 border-pink-300 text-pink-950',
+                'bg-violet-100 border-violet-300 text-violet-950'
+            ];
             currentQ.options.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
                 const btn = document.createElement('button');
-                // Increased py to ensure text fits, h-auto ensures it wraps and grows
-                btn.className = `game-btn ${colors[idx % colors.length]} hover:brightness-95 font-bold text-xl sm:text-3xl py-6 px-6 sm:py-8 sm:px-8 rounded-3xl border-4 w-full h-auto min-h-[100px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-lg relative overflow-hidden`;
+                btn.className = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-extrabold text-lg sm:text-3xl py-4 px-5 sm:py-6 sm:px-8 rounded-3xl border-4 flex-1 h-auto min-h-[84px] sm:min-h-[96px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-lg relative overflow-hidden`;
                 btn.innerHTML = `<span class="relative z-10">${opt}</span>`;
                 btn.onclick = () => checkAnswer(opt, level, btn);
-                optionsContainer.appendChild(btn);
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-900 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-2xl sm:text-3xl shadow-lg shrink-0';
+                ttsOptionBtn.title = 'Listen to this answer';
+                ttsOptionBtn.setAttribute('aria-label', 'Listen to option: ' + opt);
+                ttsOptionBtn.innerText = '🔊';
+                ttsOptionBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    speak(opt);
+                };
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
             });
             
-            document.getElementById('level-playarea').scrollTop = 0;
+            const playArea = document.getElementById('level-playarea');
+            if (playArea) playArea.scrollTop = 0;
+
+            speak(currentQ.instruction);
         }
 
         function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning) return;
             const currentQ = level.questions[GameState.currentQuestionIndex];
             const allBtns = document.getElementById('level-options').querySelectorAll('button');
             
             if (selected === currentQ.correctAnswer) {
+                GameState.isTransitioning = true;
                 SoundManager.playSuccess();
                 allBtns.forEach(b => b.disabled = true);
                 
-                btnElement.className = "game-btn bg-indigo-500 border-indigo-600 text-white font-black text-xl sm:text-3xl py-6 px-6 sm:py-8 sm:px-8 rounded-3xl border-4 w-full scale-[1.03] sm:scale-105 h-auto min-h-[100px] whitespace-normal break-words leading-snug flex items-center justify-center z-10 transition-transform duration-300 shadow-2xl";
+                btnElement.className = "option-answer-btn game-btn bg-fuchsia-600 border-fuchsia-700 text-white font-extrabold text-lg sm:text-3xl py-4 px-5 sm:py-6 sm:px-8 rounded-3xl border-4 flex-1 scale-[1.02] sm:scale-[1.03] h-auto min-h-[84px] sm:min-h-[96px] whitespace-normal break-words leading-snug flex items-center justify-center z-10 transition-transform duration-300 shadow-2xl";
                 
                 const rect = btnElement.getBoundingClientRect();
-                burstMathConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                burstStudioConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
                 
                 document.getElementById('level-character').classList.replace('animate-float', 'animate-bounce-fast');
-                speak(currentQ.successMsg);
 
-                if (GameState.currentQuestionIndex < level.questions.length - 1) {
-                    setTimeout(() => {
+                speak(currentQ.successMsg, () => {
+                    if (GameState.currentScreen !== 'level') {
+                        GameState.isTransitioning = false;
+                        return;
+                    }
+
+                    if (GameState.currentQuestionIndex < level.questions.length - 1) {
                         const loader = document.getElementById('loading-overlay');
                         loader.classList.remove('hidden');
                         loader.classList.add('pointer-events-auto');
                         setTimeout(() => loader.classList.remove('opacity-0'), 10);
                         
                         setTimeout(() => {
+                            if (GameState.currentScreen !== 'level') {
+                                GameState.isTransitioning = false;
+                                return;
+                            }
                             GameState.currentQuestionIndex++; 
                             loadLevel(level, true);
                             loader.classList.add('opacity-0');
                             loader.classList.remove('pointer-events-auto');
                             setTimeout(() => loader.classList.add('hidden'), 300);
-                        }, 1200); 
-                    }, 1800);
-                } else {
-                    setTimeout(() => {
-                        if(level.id === 10) { 
+                        }, 900); 
+                    } else {
+                        GameState.isTransitioning = false;
+                        if (level.id === 10) { 
                             const modal = document.getElementById('modal-finale');
                             modal.classList.remove('hidden'); 
                             document.getElementById('finale-box').classList.remove('scale-90');
-                            speak("Tino Pai Rawa Atu! You are a brilliant Master Measurer of the Universe!");
+                            speak("Tino Pai Rawa Atu! You are a Master Designer!");
                         } else {
                             const modal = document.getElementById('modal-success');
                             modal.classList.remove('hidden'); 
                             document.getElementById('success-box').classList.remove('scale-90');
-                            speak("Ka pai! Super smart!");
+                            speak("Ka pai! Creative Genius!");
                             if (GameState.unlockedLevel === level.id) GameState.unlockedLevel++;
                         }
-                    }, 1800);
-                }
+                    }
+                });
             } else {
                 SoundManager.playError();
                 
                 const originalClass = btnElement.className;
-                btnElement.className = "game-btn bg-rose-500 border-rose-600 text-white font-black text-xl sm:text-3xl py-6 px-6 sm:py-8 sm:px-8 rounded-3xl border-4 w-full h-auto min-h-[100px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-lg";
+                btnElement.className = "option-answer-btn game-btn bg-rose-500 border-rose-600 text-white font-extrabold text-lg sm:text-3xl py-4 px-5 sm:py-6 sm:px-8 rounded-3xl border-4 flex-1 h-auto min-h-[84px] sm:min-h-[96px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-lg";
                 
                 setTimeout(() => btnElement.className = originalClass, 600);
 
@@ -513,25 +705,34 @@
                 charEl.classList.add('error-shake');
                 setTimeout(() => { charEl.classList.remove('error-shake'); charEl.classList.add('animate-float'); }, 400);
 
-                speak("Not quite! Let's think about the universe and try again. " + currentQ.instruction);
+                speak("Good try! Let's look at the design ideas and try again. " + currentQ.instruction);
             }
         }
 
         window.onload = () => {
             document.getElementById('btn-back')?.addEventListener('click', () => {
                 GameState.currentScreen = 'hub';
+                GameState.isTransitioning = false;
+                const loader = document.getElementById('loading-overlay');
+                if (loader) {
+                    loader.classList.add('opacity-0', 'hidden');
+                    loader.classList.remove('pointer-events-auto');
+                }
                 document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
                 document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
-                window.speechSynthesis.cancel(); renderHub();
+                stopSpeech();
+                renderHub();
             });
             
             document.getElementById('btn-next')?.addEventListener('click', () => {
+                stopSpeech();
                 document.getElementById('success-box').classList.add('scale-90');
                 setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 200);
                 document.getElementById('btn-back').click();
             });
 
             document.getElementById('btn-restart')?.addEventListener('click', () => {
+                stopSpeech();
                 document.getElementById('finale-box').classList.add('scale-90');
                 setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 200);
                 GameState.unlockedLevel = 1;
@@ -539,22 +740,51 @@
             });
             
             document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
                 if (GameState.currentScreen === 'hub') speak(document.getElementById('hub-instruction').innerText);
                 else if (GameState.currentScreen === 'level') speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction);
             });
+
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').innerText = mode.icon;
+                document.getElementById('speed-label').innerText = mode.label;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction);
+                }
+            });
+
+            document.getElementById('instruction-box')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction);
+                }
+            });
             
             document.getElementById('btn-educator')?.addEventListener('click', () => {
+                stopSpeech();
                 document.getElementById('modal-educator').classList.remove('hidden');
                 setTimeout(() => document.getElementById('educator-box').classList.remove('scale-90'), 10);
             });
             
             document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                stopSpeech();
                 document.getElementById('educator-box').classList.add('scale-90');
                 setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 200);
             });
             
             document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
-            document.body.addEventListener('click', (e) => { if (e.target.closest('.game-btn') && e.target.id !== 'btn-music') SoundManager.playClick(); });
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.id !== 'btn-music' && btn.id !== 'btn-speech' && btn.id !== 'btn-speed') {
+                    SoundManager.playClick();
+                }
+            });
             
             renderHub();
         };
